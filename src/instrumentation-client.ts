@@ -10,8 +10,9 @@ if (!process.env.NEXT_PUBLIC_SENTRY_DISABLED) {
     // Add optional integrations for additional features
     integrations: [Sentry.replayIntegration()],
 
-    // Adds request headers and IP for users, for more info visit
-    sendDefaultPii: true,
+    // Sentry v11 collects request headers and user info by default (replaces sendDefaultPii: true).
+
+    // Tune with the `dataCollection` option if needed.
 
     // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
     tracesSampleRate: 1,

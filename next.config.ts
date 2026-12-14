@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 // Define the base Next.js configuration
 const baseConfig: NextConfig = {
@@ -46,7 +46,11 @@ if (!process.env.NEXT_PUBLIC_SENTRY_DISABLED) {
     tunnelRoute: '/monitoring',
 
     // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
+    webpack: {
+      treeshake: {
+        removeDebugLogging: true
+      }
+    },
 
     // Disable Sentry telemetry
     telemetry: false
